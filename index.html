@@ -109,6 +109,13 @@ main>h2{font-size:13px;margin:5px 2px 6px}
 .ad-photos{display:flex;gap:6px;overflow-x:auto;margin:0 0 8px}
 .ad-photos img{width:88px;height:75px;object-fit:cover;border-radius:8px;border:1px solid #d4af37;flex:0 0 auto}
 #cancelPost{grid-column:1/-1}
+
+/* فرم ثبت آگهی یک صفحه جداست و در صفحه اصلی نمایش داده نمی‌شود */
+#form-panel{max-width:900px;margin:14px auto;padding:15px}
+#form-panel[hidden]{display:none!important}
+body.post-mode main{display:none}
+body.post-mode header .search-wrap{display:none}
+body.post-mode header .hero{display:none}
 </style>
 </head>
 <body>
@@ -153,7 +160,11 @@ main>h2{font-size:13px;margin:5px 2px 6px}
   <button type="button" class="category" data-category="آهن و فلزات"><img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="تصویر آهن و فلزات" loading="lazy"><strong>آهن و فلزات</strong></button>
   <button type="button" class="category" data-category="اجاره باغ و ویلا"><img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="تصویر باغ و ویلا" loading="lazy"><strong>اجاره باغ و ویلا</strong></button>
  </div>
- <section class="panel" id="form-panel" hidden>
+
+ <div class="row"><h2 style="flex:1">آگهی‌های بازاریکو</h2><button type="button" class="secondary" id="allAds">نمایش همه</button></div>
+ <div class="ads" id="ads" aria-live="polite"></div>
+</main>
+<section class="panel" id="form-panel" hidden>
   <h2>ثبت آگهی جدید</h2>
   <form id="adForm">
    <label class="field-label" for="adPhotos">عکس‌های آگهی (حداکثر ۵ عکس)</label>
@@ -174,9 +185,7 @@ main>h2{font-size:13px;margin:5px 2px 6px}
    <button id="cancelPost" type="button" class="secondary">بازگشت به بازار</button>
   </form>
  </section>
- <div class="row"><h2 style="flex:1">آگهی‌های بازاریکو</h2><button type="button" class="secondary" id="allAds">نمایش همه</button></div>
- <div class="ads" id="ads" aria-live="polite"></div>
-</main>
+
 <footer>بازاریکو | یک بازار، همه معاملات</footer>
 <nav class="bottom-nav" aria-label="منوی پایین">
  <button type="button" id="navAds"><span>▤</span>آگهی‌ها</button>
@@ -301,7 +310,7 @@ main>h2{font-size:13px;margin:5px 2px 6px}
  }
  $("category").addEventListener("change",updateCategoryFields);
  $("adPhotos").addEventListener("change",()=>{const box=$("photoPreview");box.replaceChildren();const files=Array.from($("adPhotos").files||[]).slice(0,5);if(($("adPhotos").files||[]).length>5){alert("حداکثر ۵ عکس مجاز است.");$("adPhotos").value="";return;}files.forEach(file=>{const img=document.createElement("img");img.src=URL.createObjectURL(file);box.append(img);});});
- $("cancelPost").addEventListener("click",()=>{$("form-panel").hidden=true;window.scrollTo({top:0,behavior:"smooth"});});
+ $("cancelPost").addEventListener("click",()=>{$("form-panel").hidden=true;document.body.classList.remove("post-mode");window.scrollTo({top:0,behavior:"smooth"});});
 ;
  $("search").addEventListener("input",render);
  document.querySelectorAll(".category").forEach(button=>{
@@ -312,14 +321,14 @@ main>h2{font-size:13px;margin:5px 2px 6px}
   });
  });
  $("allAds").addEventListener("click",()=>{activeCategory="";$("search").value="";render();});
- $("navAds").addEventListener("click",()=>{showPanel("");activeCategory="";$("search").value="";render();window.scrollTo({top:0,behavior:"smooth"});});
+ $("navAds").addEventListener("click",()=>{showPanel("");$("form-panel").hidden=true;document.body.classList.remove("post-mode");activeCategory="";$("search").value="";render();window.scrollTo({top:0,behavior:"smooth"});});
  $("navSaved").addEventListener("click",()=>{showPanel("saved-panel");renderSaved();$("saved-panel").scrollIntoView({behavior:"smooth"});});
  $("navInbox").addEventListener("click",()=>{showPanel("inbox-panel");renderInbox();$("inbox-panel").scrollIntoView({behavior:"smooth"});});
  $("navProfile").addEventListener("click",()=>{showPanel("profile-panel");$("profile-panel").scrollIntoView({behavior:"smooth"});});
  $("profileSettings").onclick=()=>alert("تنظیمات پروفایل در نسخه بعدی تکمیل می‌شود.");
  $("profileSecurity").onclick=()=>alert("ورود فعلی آزمایشی است؛ امنیت و تأیید پیامکی هنوز پیاده‌سازی نشده.");
  $("profileHelp").onclick=()=>alert("راه ارتباط پشتیبانی هنوز ثبت نشده.");
- $("navPost").addEventListener("click",()=>{showPanel("");$("form-panel").hidden=false;$("form-panel").scrollIntoView({behavior:"smooth",block:"start"});});
+ $("navPost").addEventListener("click",()=>{showPanel("");document.body.classList.add("post-mode");$("form-panel").hidden=false;window.scrollTo({top:0,behavior:"smooth"});});
  const navChat=$("navChat"); if(navChat) navChat.addEventListener("click",()=>alert("بخش گفت‌وگو به‌زودی فعال می‌شود."));
  const navCall=$("navCall"); if(navCall) navCall.addEventListener("click",()=>alert("شماره پشتیبانی بازاریکو هنوز ثبت نشده است."));
  render();
