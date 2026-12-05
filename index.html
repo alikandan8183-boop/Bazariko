@@ -22,7 +22,8 @@ header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;pa
 .hero h1{font-size:19px;margin:0 0 4px}
 .hero p{font-size:12px;color:#e3e8f1;margin:0}
 main{max-width:900px;margin:auto;padding:12px}
-.market-box{background:#091d3c;border:1px solid var(--gold);border-radius:18px;padding:13px;margin:14px 0;color:#fff}.market-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.market-item{background:#10284b;border:1px solid #52617c;border-radius:12px;padding:10px 7px;text-align:center;min-width:0}.market-item b{display:block;color:#f3ce67;font-size:12px}.market-item strong{display:block;font-size:14px;overflow-wrap:anywhere;margin:4px 0}.market-item small{display:block;color:#d5dfef;font-size:10px}.market-updated{font-size:10px;color:#c6d2e5;margin-top:8px}.filter-title{display:flex;align-items:center;justify-content:space-between;gap:8px}.filter-title h2{margin:18px 2px 10px}.notice{background:#fff7dc;border:1px solid #ead38c;border-radius:12px;padding:11px 13px;color:#67521b;font-size:12px;line-height:1.9;margin:4px 0 14px}
+.market-box{background:#091d3c;border:1px solid var(--gold);border-radius:18px;padding:13px;margin:14px 0;color:#fff}.market-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.market-item{background:#10284b;border:1px solid #52617c;border-radius:12px;padding:10px 7px;text-align:center;min-width:0}.market-item b{display:block;color:#f3ce67;font-size:12px}.market-item strong{display:block;font-size:14px;overflow-wrap:anywhere;margin:4px 0}.market-item small{display:block;color:#d5dfef;font-size:10px}.market-updated{font-size:10px;color:#c6d2e5;margin-top:8px}
+.market-source{display:block;color:#f6d77c;font-size:9px;text-decoration:underline;margin-top:2px}.filter-title{display:flex;align-items:center;justify-content:space-between;gap:8px}.filter-title h2{margin:18px 2px 10px}.notice{background:#fff7dc;border:1px solid #ead38c;border-radius:12px;padding:11px 13px;color:#67521b;font-size:12px;line-height:1.9;margin:4px 0 14px}
 .search-wrap{margin:12px 0 18px}
 input,select,textarea{width:100%;padding:12px;border:1px solid #ccd2de;border-radius:10px;background:#fff;color:var(--ink);font:14px Tahoma,Arial,sans-serif}
 input:focus,select:focus,textarea:focus{outline:2px solid #d4af3770;border-color:var(--gold)}
@@ -92,8 +93,9 @@ main>h2{font-size:13px;margin:5px 2px 6px}
 .collage-tile.property{background-image:url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=450&q=75")}
 .collage-tile.gold{background-image:url("https://images.unsplash.com/photo-1610375461246-83df859d849d?auto=format&fit=crop&w=450&q=75")}
 .collage-tile.iron{background-image:url("https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=450&q=75")}
-.collage-tile.dollar{background:linear-gradient(145deg,#174b42,#092d31 55%,#b08a2b)}
-.collage-tile.dollar:before{content:"$";position:absolute;inset:0;display:grid;place-items:center;color:#f6d77c;font:bold clamp(30px,8vw,58px) Arial;text-shadow:0 3px 8px #0008}
+.collage-tile.dollar{background-image:linear-gradient(0deg,#061735b8,#06173522),url("https://images.unsplash.com/photo-1580519542036-c47de6196ba5?auto=format&fit=crop&w=450&q=75");background-size:cover;background-position:center}
+.collage-tile.dollar:before{content:"";display:none}
+
 .bottom-nav{grid-template-columns:repeat(5,minmax(0,1fr));padding:5px 3px calc(5px + env(safe-area-inset-bottom))}
 .bottom-nav button{font-size:10px;white-space:nowrap;padding:4px 1px}
 .bottom-nav button span{font-size:19px}
@@ -148,7 +150,7 @@ body.post-mode header .hero{display:none}
    <div class="collage-tile dollar"><span>دلار</span></div>
   </div>
   <div class="top"><div class="logo">بازاریکو ◆</div><div class="tag">یک بازار، همه معاملات</div></div>
-  <section class="market-box" aria-label="قیمت روز بازار"><h2>قیمت روز بازار</h2><div class="market-grid"><div class="market-item"><b>دلار آزاد</b><strong id="usdPrice">در حال دریافت…</strong><small>تومان</small></div><div class="market-item"><b>طلای ۱۸ عیار</b><strong id="goldPrice">در حال دریافت…</strong><small>تومان / گرم</small></div><div class="market-item"><b>آهن‌آلات</b><strong id="ironPrice">منبع معتبر در دسترس نیست</strong><small>قیمت داخلی نمایش داده نمی‌شود</small></div></div><div class="market-updated" id="marketUpdated">قیمت دلار و طلا از منبع داده عمومی دریافت می‌شود.</div></section>
+  <section class="market-box" aria-label="قیمت روز بازار"><h2>قیمت روز بازار</h2><div class="market-grid"><div class="market-item"><b>دلار آزاد</b><strong id="usdPrice">در حال دریافت…</strong><small>تومان</small></div><div class="market-item"><b>طلای ۱۸ عیار</b><strong id="goldPrice">در حال دریافت…</strong><small>تومان / گرم</small></div><div class="market-item"><b>پروفیل ۴۰×۴۰</b><strong id="ironPrice">۱۷۴٬۵۵۰</strong><small>تومان / کیلو · بدون مالیات</small><a class="market-source" href="https://alanchand.com/steel-price/profile" target="_blank" rel="noopener">مشاهده قیمت‌های به‌روز</a></div></div><div class="market-updated" id="marketUpdated">قیمت دلار و طلا از منبع داده عمومی دریافت می‌شود.</div></section>
   <div class="hero"><h1>بازار بزرگ ایران، در یک جا</h1><p>خرید و فروش خودرو، ملک، طلا و کالاهای صنعتی</p></div>
   <button type="button" id="installAppBtn" class="install-app">نصب بازاریکو روی گوشی</button>
   <div class="search-wrap"><input id="search" type="search" placeholder="جست‌وجو در آگهی‌ها..." aria-label="جست‌وجو در آگهی‌ها"></div>
@@ -161,9 +163,9 @@ body.post-mode header .hero{display:none}
  <div class="categories" id="categories">
   <button type="button" class="category" data-category="خودرو"><img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="تصویر خودرو" loading="lazy"><strong>خودرو</strong></button>
   <button type="button" class="category" data-category="ملک و زمین"><img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="تصویر ملک و زمین" loading="lazy"><strong>ملک و زمین</strong></button>
-  <button type="button" class="category" data-category="طلا و جواهر"><img src="https://images.unsplash.com/photo-1610375461246-83df859d849d?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="تصویر طلا و جواهر" loading="lazy"><strong>طلا و جواهر</strong></button>
+  <button type="button" class="category" data-category="طلا و جواهر"><img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="تصویر طلا و جواهر" loading="lazy"><strong>طلا و جواهر</strong></button>
   <button type="button" class="category" data-category="کارخانه و کسب‌وکار"><img src="https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="تصویر کارخانه" loading="lazy"><strong>کارخانه و کسب‌وکار</strong></button>
-  <button type="button" class="category" data-category="آهن و فلزات"><img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="تصویر آهن و فلزات" loading="lazy"><strong>آهن و فلزات</strong></button>
+  <button type="button" class="category" data-category="آهن و فلزات"><img src="https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="تصویر آهن و فلزات" loading="lazy"><strong>آهن و فلزات</strong></button>
   <button type="button" class="category" data-category="اجاره باغ و ویلا"><img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="تصویر باغ و ویلا" loading="lazy"><strong>اجاره باغ و ویلا</strong></button>
  </div>
 
@@ -353,7 +355,7 @@ body.post-mode header .hero{display:none}
  const navChat=$("navChat"); if(navChat) navChat.addEventListener("click",()=>alert("بخش گفت‌وگو به‌زودی فعال می‌شود."));
  const navCall=$("navCall"); if(navCall) navCall.addEventListener("click",()=>alert("شماره پشتیبانی بازاریکو هنوز ثبت نشده است."));
  render();
- // دریافت قیمت دلار و طلای ۱۸ عیار از API عمومی؛ برای آهن قیمت داخلی ساختگی نمایش داده نمی‌شود.
+ // دریافت قیمت دلار و طلای ۱۸ عیار از API عمومی؛ قیمت پروفیل ۴۰×۴۰ آخرین نرخ مرجع بررسی‌شده است و لینک منبع برای نرخ لحظه‌ای ارائه شده است.
  async function loadMarketPrices(){
   const url="https://raw.githubusercontent.com/iran-market/iran-market.github.io/main/data/popular.json";
   const usd=$("usdPrice"),gold=$("goldPrice"),updated=$("marketUpdated");
@@ -365,7 +367,7 @@ body.post-mode header .hero{display:none}
    const fmt=x=>x&&Number.isFinite(Number(x.price))?Number(x.price).toLocaleString("fa-IR"):"فعلاً ناموجود";
    usd.textContent=fmt(dollar);gold.textContent=fmt(gold18);
    const times=[dollar&&dollar.timestamp_jalali,gold18&&gold18.timestamp_jalali].filter(Boolean);
-   updated.textContent=times.length?"زمان قیمت: "+times.join(" | ")+" — منبع: Iran Market Data":"داده قیمت دریافت شد؛ زمان بازار اعلام نشده است.";
+   updated.textContent=(times.length?"زمان دلار و طلا: "+times.join(" | "):"زمان دلار و طلا اعلام نشده است.")+" — پروفیل ۴۰×۴۰: آخرین بررسی ۱۴ آذر ۱۴۰۵، منبع الان‌چند؟";
    if(dollar&&dollar.stale)usd.textContent+=" (قدیمی)";if(gold18&&gold18.stale)gold.textContent+=" (قدیمی)";
   }catch(error){usd.textContent="دریافت نشد";gold.textContent="دریافت نشد";updated.textContent="اتصال به منبع قیمت برقرار نشد؛ بعداً دوباره تلاش می‌کنیم.";}
  }
