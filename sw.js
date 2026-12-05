@@ -1,4 +1,4 @@
-const CACHE='bazariko-shell-v4';
+const CACHE='bazariko-shell-v5';
 const FILES=['./','./index.html','./manifest.webmanifest','./icon.svg'];
 
 self.addEventListener('install',event=>{
