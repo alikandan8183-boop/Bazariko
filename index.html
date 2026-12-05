@@ -166,7 +166,30 @@ main>h2,.row h2{color:#142c55;font-size:17px;margin:10px 2px}
 footer{color:#60708b}
 @media(max-width:390px){.iran-tag{font-size:10px;padding:3px 6px}.categories{gap:6px}.category img{height:clamp(72px,21vw,100px)}}
 @media(min-width:620px){.categories{grid-template-columns:repeat(3,minmax(0,1fr))}.category img{height:170px}}
-\n</style>
+\n
+/* صفحه شروع بر اساس تصویر نهایی تأییدشده بازاریکو */
+.approved-home-screen{display:none;position:relative;width:min(100%,430px);margin:0 auto;padding:0 0 10px;line-height:0}
+.approved-home-screen img{display:block;width:100%;height:auto}
+.approved-home-screen .hotspot{position:absolute;display:block;border:0;background:transparent;padding:0;margin:0;border-radius:8px;cursor:pointer}
+.approved-home-screen .hs-property{left:2%;top:40%;width:30%;height:19%}
+.approved-home-screen .hs-car{left:35%;top:40%;width:30%;height:19%}
+.approved-home-screen .hs-gold{left:68%;top:40%;width:30%;height:19%}
+.approved-home-screen .hs-garden{left:2%;top:62%;width:30%;height:19%}
+.approved-home-screen .hs-iron{left:35%;top:62%;width:30%;height:19%}
+.approved-home-screen .hs-business{left:68%;top:62%;width:30%;height:19%}
+.approved-home-screen .hs-chat{left:0;bottom:0;width:25%;height:11%}
+.approved-home-screen .hs-call{left:25%;bottom:0;width:25%;height:11%}
+.approved-home-screen .hs-home{left:50%;bottom:0;width:25%;height:11%}
+.approved-home-screen .hs-post{left:75%;bottom:0;width:25%;height:11%}
+.approved-home-screen .hs-search{left:3%;top:34%;width:94%;height:6%}
+body:not(.show-functional):not(.post-mode) .approved-home-screen{display:block}
+body:not(.show-functional):not(.post-mode)>header,
+body:not(.show-functional):not(.post-mode)>main,
+body:not(.show-functional):not(.post-mode)>footer,
+body:not(.show-functional):not(.post-mode)>nav.bottom-nav{display:none!important}
+body.show-functional .approved-home-screen,body.post-mode .approved-home-screen{display:none!important}
+@media(min-width:620px){.approved-home-screen{margin:12px auto 80px}}
+</style>
 </head>
 <body>
 <div class="login-overlay" id="loginOverlay">
@@ -180,6 +203,22 @@ footer{color:#60708b}
   </form>
   <small>شماره فقط روی همین گوشی ذخیره می‌شود؛ ثبت‌نام آنلاین و پیامک هنوز فعال نیست.</small>
  </div>
+</div>
+
+
+<div class="approved-home-screen" aria-label="صفحه اصلی نهایی بازاریکو">
+ <img src="./assets/bazariko-home.jpg" alt="صفحه اصلی بازاریکو؛ سراسر ایران، قیمت‌های بازار و دسته‌بندی‌ها">
+ <button class="hotspot hs-search" type="button" aria-label="جست‌وجو" data-home-action="search"></button>
+ <button class="hotspot hs-property" type="button" aria-label="ملک و زمین" data-home-category="ملک و زمین"></button>
+ <button class="hotspot hs-car" type="button" aria-label="خودرو" data-home-category="خودرو"></button>
+ <button class="hotspot hs-gold" type="button" aria-label="طلا و جواهر" data-home-category="طلا و جواهر"></button>
+ <button class="hotspot hs-garden" type="button" aria-label="اجاره باغ و ویلا" data-home-category="اجاره باغ و ویلا"></button>
+ <button class="hotspot hs-iron" type="button" aria-label="آهن و فلزات" data-home-category="آهن و فلزات"></button>
+ <button class="hotspot hs-business" type="button" aria-label="کسب‌وکار و کارخانه" data-home-category="کارخانه و کسب‌وکار"></button>
+ <button class="hotspot hs-chat" type="button" aria-label="چت" data-home-nav="navInbox"></button>
+ <button class="hotspot hs-call" type="button" aria-label="تماس" data-home-nav="navCall"></button>
+ <button class="hotspot hs-home" type="button" aria-label="خانه" data-home-nav="navAds"></button>
+ <button class="hotspot hs-post" type="button" aria-label="ثبت آگهی" data-home-nav="navPost"></button>
 </div>
 
 <header>
@@ -395,6 +434,23 @@ footer{color:#60708b}
  $("navPost").addEventListener("click",()=>{showPanel("");document.body.classList.add("post-mode");$("form-panel").hidden=false;window.scrollTo({top:0,behavior:"smooth"});});
  const navChat=$("navChat"); if(navChat) navChat.addEventListener("click",()=>alert("بخش گفت‌وگو به‌زودی فعال می‌شود."));
  const navCall=$("navCall"); if(navCall) navCall.addEventListener("click",()=>alert("شماره پشتیبانی بازاریکو هنوز ثبت نشده است."));
+
+ // نقاط شفاف روی طرح تأییدشده؛ به امکانات واقعی برنامه متصل هستند.
+ document.querySelectorAll("[data-home-category]").forEach(el=>el.addEventListener("click",()=>{
+  document.body.classList.add("show-functional");
+  const target=document.querySelector('.category[data-category="'+el.dataset.homeCategory+'"]');
+  if(target) target.click();
+ }));
+ document.querySelectorAll("[data-home-nav]").forEach(el=>el.addEventListener("click",()=>{
+  const id=el.dataset.homeNav;
+  if(id==="navAds"){document.body.classList.remove("show-functional");$(id).click();}
+  else {document.body.classList.add("show-functional");$(id).click();}
+ }));
+ document.querySelector("[data-home-action=search]").addEventListener("click",()=>{
+  document.body.classList.add("show-functional");
+  $("search").focus();
+ });
+
  render();
  // دریافت قیمت دلار و طلای ۱۸ عیار از API عمومی؛ نرخ آهن‌آلات به‌دلیل تفاوت نوع، سایز و کارخانه بدون منبع معتبر به‌صورت عددی نمایش داده نمی‌شود.
  async function loadMarketPrices(){
