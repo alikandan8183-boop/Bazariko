@@ -116,6 +116,12 @@ main>h2{font-size:13px;margin:5px 2px 6px}
 body.post-mode main{display:none}
 body.post-mode header .search-wrap{display:none}
 body.post-mode header .hero{display:none}
+
+.post-step[hidden]{display:none!important}
+.step-count{color:#f3ce67;font-size:13px;font-weight:bold;padding:5px 0 8px;border-bottom:1px solid #d4af3755}
+#postStep1,#postStep2{display:grid;gap:10px}
+#postStep1[hidden],#postStep2[hidden]{display:none!important}
+#nextPostStep,#submitBtn{min-height:46px}
 </style>
 </head>
 <body>
@@ -167,21 +173,29 @@ body.post-mode header .hero{display:none}
 <section class="panel" id="form-panel" hidden>
   <h2>ثبت آگهی جدید</h2>
   <form id="adForm">
-   <label class="field-label" for="adPhotos">عکس‌های آگهی (حداکثر ۵ عکس)</label>
-   <input id="adPhotos" type="file" accept="image/*" multiple>
-   <div id="photoPreview" class="photo-preview"></div>
-   <input id="title" maxlength="90" required placeholder="عنوان آگهی">
-   <select id="category" required>
-    <option value="">انتخاب دسته‌بندی</option>
-    <option>خودرو</option><option>ملک و زمین</option><option>طلا و جواهر</option>
-    <option>کارخانه و کسب‌وکار</option><option>آهن و فلزات</option><option>اجاره باغ و ویلا</option>
-   </select>
-   <div id="categoryFields" class="category-fields"></div>
-   <textarea id="description" rows="4" maxlength="1200" placeholder="توضیحات کامل آگهی"></textarea>
-   <input id="price" inputmode="numeric" placeholder="قیمت به تومان (اختیاری)">
-   <input id="city" maxlength="50" placeholder="شهر">
-   <input id="phone" type="tel" maxlength="20" placeholder="شماره تماس">
-   <button id="submitBtn" type="submit">ثبت آگهی</button>
+   <div class="post-step" id="postStep1">
+    <div class="step-count">مرحله ۱ از ۲ — عکس و عنوان</div>
+    <label class="field-label" for="adPhotos">عکس‌های آگهی (حداکثر ۵ عکس)</label>
+    <input id="adPhotos" type="file" accept="image/*" multiple>
+    <div id="photoPreview" class="photo-preview"></div>
+    <input id="title" maxlength="90" required placeholder="عنوان آگهی">
+    <select id="category" required>
+     <option value="">انتخاب دسته‌بندی</option>
+     <option>خودرو</option><option>ملک و زمین</option><option>طلا و جواهر</option>
+     <option>کارخانه و کسب‌وکار</option><option>آهن و فلزات</option><option>اجاره باغ و ویلا</option>
+    </select>
+    <button id="nextPostStep" type="button">ادامه ←</button>
+   </div>
+   <div class="post-step" id="postStep2" hidden>
+    <div class="step-count">مرحله ۲ از ۲ — قیمت، توضیحات و آدرس</div>
+    <div id="categoryFields" class="category-fields"></div>
+    <input id="price" inputmode="numeric" placeholder="مبلغ به تومان (اختیاری)">
+    <textarea id="description" rows="4" maxlength="1200" placeholder="توضیحات کامل آگهی"></textarea>
+    <input id="city" maxlength="50" placeholder="استان / شهر">
+    <input id="address" maxlength="180" placeholder="آدرس یا محدوده (اختیاری)">
+    <input id="phone" type="tel" maxlength="20" placeholder="شماره تماس">
+    <div class="row"><button id="backPostStep" type="button" class="secondary">مرحله قبل</button><button id="submitBtn" type="submit">ثبت نهایی آگهی</button></div>
+   </div>
    <button id="cancelPost" type="button" class="secondary">بازگشت به بازار</button>
   </form>
  </section>
@@ -253,7 +267,7 @@ body.post-mode header .hero{display:none}
     const article=document.createElement("article");article.className="ad";
     const title=document.createElement("h3");title.textContent=ad.title||"بدون عنوان";
     const meta=document.createElement("div");meta.className="meta";
-    meta.textContent=[ad.category,ad.city].filter(Boolean).join(" • ");
+    meta.textContent=[ad.category,ad.city,ad.address].filter(Boolean).join(" • ");
     const description=document.createElement("p");description.textContent=ad.description||"بدون توضیحات";
     const price=document.createElement("p");price.className="price";
     price.textContent=ad.price?Number(ad.price).toLocaleString("fa-IR")+" تومان":"قیمت توافقی";
@@ -276,6 +290,13 @@ body.post-mode header .hero{display:none}
    button.classList.toggle("active",button.dataset.category===activeCategory);
   });
  }
+ $("nextPostStep").addEventListener("click",()=>{
+  if(!$("adPhotos").files.length){if(!confirm("هنوز عکسی انتخاب نکردی؛ بدون عکس ادامه می‌دهی؟"))return;}
+  if(!$("title").value.trim()){alert("اول عنوان آگهی را بنویس.");$("title").focus();return;}
+  if(!categories.includes($("category").value)){alert("دسته‌بندی آگهی را انتخاب کن.");$("category").focus();return;}
+  $("postStep1").hidden=true;$("postStep2").hidden=false;window.scrollTo({top:0,behavior:"smooth"});
+ });
+ $("backPostStep").addEventListener("click",()=>{$("postStep2").hidden=true;$("postStep1").hidden=false;window.scrollTo({top:0,behavior:"smooth"});});
  $("adForm").addEventListener("submit",async event=>{
   event.preventDefault();
   const title=$("title").value.trim(),category=$("category").value;
@@ -288,10 +309,10 @@ body.post-mode header .hero{display:none}
   try{for(const file of files){if(!file.type.startsWith("image/"))continue;photos.push(await compressPhoto(file));}}
   catch(err){alert("پردازش عکس‌ها انجام نشد. عکس دیگری انتخاب کن.");return;}
   const details={};$("categoryFields").querySelectorAll("[data-spec]").forEach(el=>{if(el.value.trim())details[el.dataset.spec]=el.value.trim();});
-  const item={id:String(Date.now())+"-"+String(Math.random()).slice(2,8),title,category,price,city:$("city").value.trim(),phone:$("phone").value.trim(),description:$("description").value.trim(),details,photos,createdAt:new Date().toISOString()};
+  const item={id:String(Date.now())+"-"+String(Math.random()).slice(2,8),title,category,price,city:$("city").value.trim(),address:$("address").value.trim(),phone:$("phone").value.trim(),description:$("description").value.trim(),details,photos,createdAt:new Date().toISOString()};
   ads.push(item);
   if(save()){
-   event.target.reset();$("photoPreview").replaceChildren();$("categoryFields").replaceChildren();$("form-panel").hidden=true;
+   event.target.reset();$("photoPreview").replaceChildren();$("categoryFields").replaceChildren();$("postStep2").hidden=true;$("postStep1").hidden=false;$("form-panel").hidden=true;
    activeCategory="";render();showPanel("");$("ads").scrollIntoView({behavior:"smooth",block:"start"});
   }else{ads.pop();}
  });
