@@ -1,5 +1,5 @@
-const CACHE='bazariko-shell-v14';
-const FILES=['./','./index.html','./manifest.webmanifest','./icon.svg'];
+const CACHE='bazariko-shell-v15';
+const FILES=['./','./index.html','./manifest.webmanifest','./icon.svg','./assets/bazariko-home.jpg'];
 
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)));
