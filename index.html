@@ -82,6 +82,21 @@ main>h2{font-size:13px;margin:5px 2px 6px}
 .category strong{font-size:10px;padding:3px 2px 4px;line-height:1.4}
 @media(max-width:390px){header{padding:8px 8px 6px}.logo{font-size:21px}.market-item strong{font-size:11px}.categories{gap:5px}.category img{height:54px}}
 @media(min-width:620px){header{padding:14px 15px}.categories{grid-template-columns:repeat(3,minmax(0,1fr))}.category img{height:100px}}
+
+/* بنر ترکیبی بالای صفحه */
+.hero-collage{height:clamp(64px,17vw,112px);display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr 1fr;gap:3px;overflow:hidden;border:1px solid #d4af37;border-radius:11px;margin:0 0 7px;background:#071a39}
+.collage-tile{position:relative;min-width:0;background-size:cover;background-position:center}
+.collage-tile:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#061735d9,transparent 70%)}
+.collage-tile span{position:absolute;z-index:1;bottom:3px;right:4px;color:#ffe08a;font-size:9px;font-weight:bold;text-shadow:0 1px 3px #000}
+.collage-tile.car{background-image:url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=450&q=75")}
+.collage-tile.property{background-image:url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=450&q=75")}
+.collage-tile.gold{background-image:url("https://images.unsplash.com/photo-1610375461246-83df859d849d?auto=format&fit=crop&w=450&q=75")}
+.collage-tile.iron{background-image:url("https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=450&q=75")}
+.collage-tile.dollar{background:linear-gradient(145deg,#174b42,#092d31 55%,#b08a2b)}
+.collage-tile.dollar:before{content:"$";position:absolute;inset:0;display:grid;place-items:center;color:#f6d77c;font:bold clamp(30px,8vw,58px) Arial;text-shadow:0 3px 8px #0008}
+.bottom-nav{grid-template-columns:repeat(5,minmax(0,1fr));padding:5px 3px calc(5px + env(safe-area-inset-bottom))}
+.bottom-nav button{font-size:10px;white-space:nowrap;padding:4px 1px}
+.bottom-nav button span{font-size:19px}
 </style>
 </head>
 <body>
@@ -100,6 +115,13 @@ main>h2{font-size:13px;margin:5px 2px 6px}
 
 <header>
  <div class="wrap">
+  <div class="hero-collage" aria-label="ترکیب تصویر خودرو، ملک، طلا، آهن و دلار">
+   <div class="collage-tile car"><span>خودرو</span></div>
+   <div class="collage-tile property"><span>ملک</span></div>
+   <div class="collage-tile gold"><span>طلا</span></div>
+   <div class="collage-tile iron"><span>آهن</span></div>
+   <div class="collage-tile dollar"><span>دلار</span></div>
+  </div>
   <div class="top"><div class="logo">بازاریکو ◆</div><div class="tag">یک بازار، همه معاملات</div></div>
   <section class="market-box" aria-label="قیمت روز بازار"><h2>قیمت روز بازار</h2><div class="market-grid"><div class="market-item"><b>دلار آزاد</b><strong id="usdPrice">در حال دریافت…</strong><small>تومان</small></div><div class="market-item"><b>طلای ۱۸ عیار</b><strong id="goldPrice">در حال دریافت…</strong><small>تومان / گرم</small></div><div class="market-item"><b>آهن‌آلات</b><strong id="ironPrice">منبع معتبر در دسترس نیست</strong><small>قیمت داخلی نمایش داده نمی‌شود</small></div></div><div class="market-updated" id="marketUpdated">قیمت دلار و طلا از منبع داده عمومی دریافت می‌شود.</div></section>
   <div class="hero"><h1>بازار بزرگ ایران، در یک جا</h1><p>خرید و فروش خودرو، ملک، طلا و کالاهای صنعتی</p></div>
@@ -141,10 +163,10 @@ main>h2{font-size:13px;margin:5px 2px 6px}
 <footer>بازاریکو | یک بازار، همه معاملات</footer>
 <nav class="bottom-nav" aria-label="منوی پایین">
  <button type="button" id="navAds"><span>▤</span>آگهی‌ها</button>
- <button type="button" id="navSaved"><span>♡</span>نشان‌ها</button>
+ <button type="button" id="navInbox"><span>✉</span>چت</button>
+ <button type="button" id="navSaved"><span>♡</span>دلخواه</button>
  <button type="button" id="navPost"><span>＋</span>ثبت آگهی</button>
- <button type="button" id="navInbox"><span>✉</span>چت و تماس</button>
- <button type="button" id="navProfile"><span>☰</span>بازاریکو</button>
+ <button type="button" id="navProfile"><span>☰</span>بازاریکو من</button>
 </nav>
 <section class="panel" id="saved-panel" hidden><h2>آگهی‌های نشان‌شده</h2><div class="ads" id="savedAds"></div></section>
 <section class="panel" id="inbox-panel" hidden><h2>چت و تماس آگهی‌ها</h2><p class="meta">از داخل هر آگهی می‌توانی پیام یا تماس را انتخاب کنی.</p><div class="ads" id="inboxAds"></div></section>
