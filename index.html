@@ -386,9 +386,9 @@ footer{color:#60708b}
  });
  $("allAds").addEventListener("click",()=>{activeCategory="";$("search").value="";render();});
  $("navAds").addEventListener("click",()=>{showPanel("");$("form-panel").hidden=true;document.body.classList.remove("post-mode");activeCategory="";$("search").value="";render();window.scrollTo({top:0,behavior:"smooth"});});
- $("navSaved").addEventListener("click",()=>{showPanel("saved-panel");renderSaved();$("saved-panel").scrollIntoView({behavior:"smooth"});});
+ const navSaved=$("navSaved"); if(navSaved) navSaved.addEventListener("click",()=>{showPanel("saved-panel");renderSaved();$("saved-panel").scrollIntoView({behavior:"smooth"});});
  $("navInbox").addEventListener("click",()=>{showPanel("inbox-panel");renderInbox();$("inbox-panel").scrollIntoView({behavior:"smooth"});});
- $("navProfile").addEventListener("click",()=>{showPanel("profile-panel");$("profile-panel").scrollIntoView({behavior:"smooth"});});
+ const navProfile=$("navProfile"); if(navProfile) navProfile.addEventListener("click",()=>{showPanel("profile-panel");$("profile-panel").scrollIntoView({behavior:"smooth"});});
  $("profileSettings").onclick=()=>alert("تنظیمات پروفایل در نسخه بعدی تکمیل می‌شود.");
  $("profileSecurity").onclick=()=>alert("ورود فعلی آزمایشی است؛ امنیت و تأیید پیامکی هنوز پیاده‌سازی نشده.");
  $("profileHelp").onclick=()=>alert("راه ارتباط پشتیبانی هنوز ثبت نشده.");
@@ -438,7 +438,7 @@ if(installButton){
 window.addEventListener('appinstalled',()=>{
  if(installButton) installButton.classList.remove('show');
 });
-if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {})); }
+if ('serviceWorker' in navigator) { window.addEventListener('load', async () => { try { const reg = await navigator.serviceWorker.register('./sw.js?v=14', {updateViaCache:'none'}); await reg.update(); } catch(e) {} }); }
 </script>
 </body>
 </html>
