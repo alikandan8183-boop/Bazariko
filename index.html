@@ -127,7 +127,46 @@ body.post-mode header .hero{display:none}
 #postStep1,#postStep2{display:grid;gap:10px}
 #postStep1[hidden],#postStep2[hidden]{display:none!important}
 #nextPostStep,#submitBtn{min-height:46px}
-</style>
+
+/* طراحی نهایی صفحه اصلی بازاریکو — نسخه سراسری ایران */
+body{background:#f2f5fb;color:#14264a}
+header{background:linear-gradient(120deg,#061a3e,#123d79 60%,#071a3a);padding:12px 12px 14px;border-bottom:4px solid #d4af37;border-radius:0 0 20px 20px;box-shadow:0 5px 18px #06173535}
+header .wrap{max-width:1100px}
+.top{justify-content:space-between;align-items:center;gap:8px}
+.logo{font-size:clamp(23px,5vw,34px);font-weight:900;color:#ffe08a;text-shadow:0 2px 5px #0006}
+.tag{font-size:12px;color:#fff}
+.iran-tag{font-size:12px;color:#fff;background:#ffffff18;border:1px solid #d4af37;border-radius:30px;padding:4px 9px;white-space:nowrap}
+.hero-collage{height:clamp(95px,24vw,190px);grid-template-columns:1.3fr 1fr 1fr 1fr 1fr;border:1px solid #d4af37;border-radius:15px;margin-bottom:10px}
+.collage-tile span{font-size:11px;bottom:5px;right:6px}
+header .market-box{background:#08234c;border:1px solid #d4af37;border-radius:15px;padding:8px;margin:10px 0 0}
+.market-grid{gap:7px}
+.market-item{background:linear-gradient(145deg,#173d70,#071b3b);border:1px solid #7890b5;border-radius:12px;padding:7px 5px;box-shadow:0 3px 9px #0003}
+.market-item:before{height:clamp(27px,7vw,55px);border-radius:7px}
+.market-item b{font-size:clamp(10px,2.5vw,14px);color:#ffe08a}
+.market-item strong{font-size:clamp(12px,3vw,18px);color:#fff}
+.market-item small{font-size:10px;color:#dbe6f7}
+.market-updated{color:#dbe6f7;font-size:9px}
+header .search-wrap{margin:10px 0 0}
+.search-wrap input{border:1px solid #c5d1e5;border-radius:30px;padding:12px 17px;background:#fff;box-shadow:0 2px 8px #071a3920}
+main{max-width:1100px;padding:12px}
+main .notice{background:#fff8e6;color:#66521b;border-color:#e5cc83}
+main>h2,.row h2{color:#142c55;font-size:17px;margin:10px 2px}
+.categories{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.category{background:#061b40;border:1px solid #d4af37;border-radius:15px;box-shadow:0 4px 12px #071a3925}
+.category img{height:clamp(90px,25vw,180px);object-fit:cover}
+.category strong{font-size:clamp(10px,2.8vw,15px);padding:8px 4px;color:#fff;background:#071b40}
+.category[data-category="آهن و فلزات"]:after{display:none}
+.panel{background:#fff;color:#17213b;border:1px solid #d4af37}
+.panel h2{color:#17335f}
+.bottom-nav{grid-template-columns:repeat(4,minmax(0,1fr));background:#061a3d;border-top:2px solid #d4af37;padding:7px 5px calc(7px + env(safe-area-inset-bottom));}
+.bottom-nav button{font-size:12px;color:#fff;padding:5px 2px}
+.bottom-nav button span{font-size:22px}
+.bottom-nav button.home-active{color:#ffd34f}
+.bottom-nav button.home-active span{font-size:27px}
+footer{color:#60708b}
+@media(max-width:390px){.iran-tag{font-size:10px;padding:3px 6px}.categories{gap:6px}.category img{height:clamp(72px,21vw,100px)}}
+@media(min-width:620px){.categories{grid-template-columns:repeat(3,minmax(0,1fr))}.category img{height:170px}}
+\n</style>
 </head>
 <body>
 <div class="login-overlay" id="loginOverlay">
@@ -152,7 +191,7 @@ body.post-mode header .hero{display:none}
    <div class="collage-tile iron"><span>آهن</span></div>
    <div class="collage-tile dollar"><span>دلار</span></div>
   </div>
-  <div class="top"><div class="logo">بازاریکو ◆</div><div class="tag">یک بازار، همه معاملات</div></div>
+  <div class="top"><div class="logo">🛒 بازاریکو</div><div class="tag">یک بازار، همه معاملات</div><div class="iran-tag" aria-label="سراسر ایران">🇮🇷 سراسر ایران</div></div>
   <section class="market-box" aria-label="قیمت روز بازار"><h2>قیمت روز بازار</h2><div class="market-grid"><div class="market-item usd"><b>دلار آزاد</b><strong id="usdPrice">در حال دریافت…</strong><small>تومان</small></div><div class="market-item gold"><b>طلای ۱۸ عیار</b><strong id="goldPrice">در حال دریافت…</strong><small>تومان / گرم</small></div><div class="market-item iron"><b>آهن‌آلات</b><strong id="ironPrice">استعلام روز</strong><small>قیمت بسته به نوع، سایز و کارخانه</small></div></div><div class="market-updated" id="marketUpdated">قیمت دلار و طلا از منبع داده عمومی دریافت می‌شود.</div></section>
   <div class="hero"><h1>بازار بزرگ ایران، در یک جا</h1><p>خرید و فروش خودرو، ملک، طلا و کالاهای صنعتی</p></div>
   <button type="button" id="installAppBtn" class="install-app">نصب بازاریکو روی گوشی</button>
