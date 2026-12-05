@@ -97,6 +97,18 @@ main>h2{font-size:13px;margin:5px 2px 6px}
 .bottom-nav{grid-template-columns:repeat(5,minmax(0,1fr));padding:5px 3px calc(5px + env(safe-area-inset-bottom))}
 .bottom-nav button{font-size:10px;white-space:nowrap;padding:4px 1px}
 .bottom-nav button span{font-size:19px}
+
+/* فرم آگهی مرحله‌ای و فیلدهای وابسته به دسته */
+#form-panel[hidden]{display:none!important}
+.field-label{display:block;color:#f3ce67;font-size:13px;font-weight:bold}
+.photo-preview{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.photo-preview img{width:100%;aspect-ratio:1;object-fit:cover;border:1px solid #d4af37;border-radius:8px}
+.category-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.category-fields:empty{display:none}
+.category-fields input,.category-fields select{min-width:0;padding:10px;font-size:12px}
+.ad-photos{display:flex;gap:6px;overflow-x:auto;margin:0 0 8px}
+.ad-photos img{width:88px;height:75px;object-fit:cover;border-radius:8px;border:1px solid #d4af37;flex:0 0 auto}
+#cancelPost{grid-column:1/-1}
 </style>
 </head>
 <body>
@@ -141,20 +153,25 @@ main>h2{font-size:13px;margin:5px 2px 6px}
   <button type="button" class="category" data-category="آهن و فلزات"><img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="تصویر آهن و فلزات" loading="lazy"><strong>آهن و فلزات</strong></button>
   <button type="button" class="category" data-category="اجاره باغ و ویلا"><img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="تصویر باغ و ویلا" loading="lazy"><strong>اجاره باغ و ویلا</strong></button>
  </div>
- <section class="panel" id="form-panel">
+ <section class="panel" id="form-panel" hidden>
   <h2>ثبت آگهی جدید</h2>
   <form id="adForm">
+   <label class="field-label" for="adPhotos">عکس‌های آگهی (حداکثر ۵ عکس)</label>
+   <input id="adPhotos" type="file" accept="image/*" multiple>
+   <div id="photoPreview" class="photo-preview"></div>
    <input id="title" maxlength="90" required placeholder="عنوان آگهی">
    <select id="category" required>
     <option value="">انتخاب دسته‌بندی</option>
     <option>خودرو</option><option>ملک و زمین</option><option>طلا و جواهر</option>
     <option>کارخانه و کسب‌وکار</option><option>آهن و فلزات</option><option>اجاره باغ و ویلا</option>
    </select>
+   <div id="categoryFields" class="category-fields"></div>
+   <textarea id="description" rows="4" maxlength="1200" placeholder="توضیحات کامل آگهی"></textarea>
    <input id="price" inputmode="numeric" placeholder="قیمت به تومان (اختیاری)">
-   <input id="city" maxlength="50" placeholder="شهر (اختیاری)">
-   <input id="phone" type="tel" maxlength="20" placeholder="شماره تماس (اختیاری)">
-   <textarea id="description" rows="4" maxlength="1200" placeholder="توضیحات آگهی"></textarea>
+   <input id="city" maxlength="50" placeholder="شهر">
+   <input id="phone" type="tel" maxlength="20" placeholder="شماره تماس">
    <button id="submitBtn" type="submit">ثبت آگهی</button>
+   <button id="cancelPost" type="button" class="secondary">بازگشت به بازار</button>
   </form>
  </section>
  <div class="row"><h2 style="flex:1">آگهی‌های بازاریکو</h2><button type="button" class="secondary" id="allAds">نمایش همه</button></div>
@@ -231,6 +248,8 @@ main>h2{font-size:13px;margin:5px 2px 6px}
     const description=document.createElement("p");description.textContent=ad.description||"بدون توضیحات";
     const price=document.createElement("p");price.className="price";
     price.textContent=ad.price?Number(ad.price).toLocaleString("fa-IR")+" تومان":"قیمت توافقی";
+    if(Array.isArray(ad.photos)&&ad.photos.length){const gallery=document.createElement("div");gallery.className="ad-photos";ad.photos.forEach(src=>{const img=document.createElement("img");img.src=src;img.alt="عکس آگهی";gallery.append(img);});article.append(gallery);}
+    if(ad.details&&Object.keys(ad.details).length){const specs=document.createElement("p");specs.className="meta";specs.textContent=Object.entries(ad.details).filter(([,v])=>v).map(([k,v])=>k+": "+v).join(" • ");article.append(specs);}
     article.append(title,meta,description,price);
     const actions=document.createElement("div");actions.className="row";
     const saveBtn=document.createElement("button");saveBtn.type="button";saveBtn.className="secondary";saveBtn.textContent=savedIds.includes(ad.id)?"♥ نشان‌شده":"♡ ذخیره نشان";
@@ -248,32 +267,42 @@ main>h2{font-size:13px;margin:5px 2px 6px}
    button.classList.toggle("active",button.dataset.category===activeCategory);
   });
  }
- $("adForm").addEventListener("submit",event=>{
+ $("adForm").addEventListener("submit",async event=>{
   event.preventDefault();
-  const title=$("title").value.trim();
-  const category=$("category").value;
-  const priceText=cleanDigits($("price").value);
-  const price=priceText?Number(priceText):"";
+  const title=$("title").value.trim(),category=$("category").value;
+  const priceText=cleanDigits($("price").value),price=priceText?Number(priceText):"";
   if(!title||!categories.includes(category)){alert("عنوان و دسته‌بندی آگهی را کامل کن.");return;}
   if(priceText&&(!Number.isSafeInteger(price)||price<=0)){alert("قیمت واردشده معتبر نیست.");return;}
-  const item={
-   id:String(Date.now())+"-"+String(Math.random()).slice(2,8),
-   title:title,
-   category:category,
-   price:price,
-   city:$("city").value.trim(),
-   phone:$("phone").value.trim(),
-   description:$("description").value.trim(),
-   createdAt:new Date().toISOString()
-  };
+  const files=Array.from($("adPhotos").files||[]);
+  if(files.length>5){alert("حداکثر ۵ عکس می‌توانی انتخاب کنی.");return;}
+  const photos=[];
+  try{for(const file of files){if(!file.type.startsWith("image/"))continue;photos.push(await compressPhoto(file));}}
+  catch(err){alert("پردازش عکس‌ها انجام نشد. عکس دیگری انتخاب کن.");return;}
+  const details={};$("categoryFields").querySelectorAll("[data-spec]").forEach(el=>{if(el.value.trim())details[el.dataset.spec]=el.value.trim();});
+  const item={id:String(Date.now())+"-"+String(Math.random()).slice(2,8),title,category,price,city:$("city").value.trim(),phone:$("phone").value.trim(),description:$("description").value.trim(),details,photos,createdAt:new Date().toISOString()};
   ads.push(item);
   if(save()){
-   event.target.reset();
-   activeCategory="";
-   render();
-   $("ads").scrollIntoView({behavior:"smooth",block:"start"});
+   event.target.reset();$("photoPreview").replaceChildren();$("categoryFields").replaceChildren();$("form-panel").hidden=true;
+   activeCategory="";render();showPanel("");$("ads").scrollIntoView({behavior:"smooth",block:"start"});
   }else{ads.pop();}
  });
+ function compressPhoto(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onerror=reject;reader.onload=()=>{const img=new Image();img.onerror=reject;img.onload=()=>{const scale=Math.min(1,700/Math.max(img.width,img.height));const canvas=document.createElement("canvas");canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);resolve(canvas.toDataURL("image/jpeg",.55));};img.src=reader.result;};reader.readAsDataURL(file);});}
+ function updateCategoryFields(){
+  const cat=$("category").value,box=$("categoryFields");box.replaceChildren();
+  const specs={
+   "طلا و جواهر":[["وزن (گرم)","وزن"],["عیار","عیار","text"],["نوع طلا/جواهر","نوع"]],
+   "ملک و زمین":[["متراژ (مترمربع)","متراژ"],["نوع ملک","نوع ملک"],["تعداد اتاق","اتاق"]],
+   "خودرو":[["برند و مدل","مدل"],["سال ساخت","سال ساخت"],["گیربکس","گیربکس","select",["دنده‌ای","اتوماتیک"]],["کارکرد (کیلومتر)","کارکرد"],["سوخت","سوخت","select",["بنزینی","دوگانه‌سوز","دیزلی","برقی","هیبرید"]]],
+   "آهن و فلزات":[["نوع محصول","نوع محصول"],["سایز/ابعاد","سایز"],["وزن/تناژ","وزن"],["کارخانه/برند","برند"]],
+   "اجاره باغ و ویلا":[["متراژ باغ/ویلا","متراژ"],["ظرفیت نفرات","ظرفیت"],["امکانات","امکانات"]],
+   "کارخانه و کسب‌وکار":[["نوع فعالیت","نوع فعالیت"],["متراژ","متراژ"],["ظرفیت تولید","ظرفیت"]]
+  }[cat]||[];
+  specs.forEach(([label,key,type,opts])=>{let el;if(type==="select"){el=document.createElement("select");el.add(new Option(label,""));opts.forEach(v=>el.add(new Option(v,v)));}else{el=document.createElement("input");el.placeholder=label;}el.dataset.spec=key;box.append(el);});
+ }
+ $("category").addEventListener("change",updateCategoryFields);
+ $("adPhotos").addEventListener("change",()=>{const box=$("photoPreview");box.replaceChildren();const files=Array.from($("adPhotos").files||[]).slice(0,5);if(($("adPhotos").files||[]).length>5){alert("حداکثر ۵ عکس مجاز است.");$("adPhotos").value="";return;}files.forEach(file=>{const img=document.createElement("img");img.src=URL.createObjectURL(file);box.append(img);});});
+ $("cancelPost").addEventListener("click",()=>{$("form-panel").hidden=true;window.scrollTo({top:0,behavior:"smooth"});});
+;
  $("search").addEventListener("input",render);
  document.querySelectorAll(".category").forEach(button=>{
   button.addEventListener("click",()=>{
@@ -290,7 +319,7 @@ main>h2{font-size:13px;margin:5px 2px 6px}
  $("profileSettings").onclick=()=>alert("تنظیمات پروفایل در نسخه بعدی تکمیل می‌شود.");
  $("profileSecurity").onclick=()=>alert("ورود فعلی آزمایشی است؛ امنیت و تأیید پیامکی هنوز پیاده‌سازی نشده.");
  $("profileHelp").onclick=()=>alert("راه ارتباط پشتیبانی هنوز ثبت نشده.");
- $("navPost").addEventListener("click",()=> $("form-panel").scrollIntoView({behavior:"smooth",block:"start"}));
+ $("navPost").addEventListener("click",()=>{showPanel("");$("form-panel").hidden=false;$("form-panel").scrollIntoView({behavior:"smooth",block:"start"});});
  const navChat=$("navChat"); if(navChat) navChat.addEventListener("click",()=>alert("بخش گفت‌وگو به‌زودی فعال می‌شود."));
  const navCall=$("navCall"); if(navCall) navCall.addEventListener("click",()=>alert("شماره پشتیبانی بازاریکو هنوز ثبت نشده است."));
  render();
