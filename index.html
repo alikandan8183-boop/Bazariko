@@ -60,6 +60,7 @@ footer{text-align:center;color:#d5dfef;font-size:11px;padding:22px 10px 90px}
 .login-card .brand{font-size:25px;font-weight:bold;color:#b18a18;margin-bottom:8px}
 .login-card h2{margin:5px 0 10px}.login-card p{font-size:13px;color:#687084;margin:0 0 14px}
 .login-card form{display:grid;gap:10px}.login-card small{display:block;font-size:10px;color:#8991a2;margin-top:12px}
+.install-app{display:none;margin-top:12px;width:100%;background:#d4af37;color:#101a35}.install-app.show{display:block}
 </style>
 </head>
 <body>
@@ -80,6 +81,7 @@ footer{text-align:center;color:#d5dfef;font-size:11px;padding:22px 10px 90px}
  <div class="wrap">
   <div class="top"><div class="logo">بازاریکو ◆</div><div class="tag">یک بازار، همه معاملات</div></div>
   <div class="hero"><h1>بازار بزرگ ایران، در یک جا</h1><p>خرید و فروش خودرو، ملک، طلا و کالاهای صنعتی</p></div>
+  <button type="button" id="installAppBtn" class="install-app">نصب بازاریکو روی گوشی</button>
   <div class="search-wrap"><input id="search" type="search" placeholder="جست‌وجو در آگهی‌ها..." aria-label="جست‌وجو در آگهی‌ها"></div>
  </div>
 </header>
@@ -243,12 +245,34 @@ footer{text-align:center;color:#d5dfef;font-size:11px;padding:22px 10px 90px}
  $("profileSecurity").onclick=()=>alert("ورود فعلی آزمایشی است؛ امنیت و تأیید پیامکی هنوز پیاده‌سازی نشده.");
  $("profileHelp").onclick=()=>alert("راه ارتباط پشتیبانی هنوز ثبت نشده.");
  $("navPost").addEventListener("click",()=> $("form-panel").scrollIntoView({behavior:"smooth",block:"start"}));
- $("navChat").addEventListener("click",()=>alert("بخش گفت‌وگو به‌زودی فعال می‌شود."));
- $("navCall").addEventListener("click",()=>alert("شماره پشتیبانی بازاریکو هنوز ثبت نشده است."));
+ const navChat=$("navChat"); if(navChat) navChat.addEventListener("click",()=>alert("بخش گفت‌وگو به‌زودی فعال می‌شود."));
+ const navCall=$("navCall"); if(navCall) navCall.addEventListener("click",()=>alert("شماره پشتیبانی بازاریکو هنوز ثبت نشده است."));
  render();
 })();
 </script>
 <script>
+let deferredInstallPrompt=null;
+const installButton=document.getElementById('installAppBtn');
+window.addEventListener('beforeinstallprompt',event=>{
+ event.preventDefault();
+ deferredInstallPrompt=event;
+ if(installButton) installButton.classList.add('show');
+});
+if(installButton){
+ installButton.addEventListener('click',async()=>{
+  if(!deferredInstallPrompt){
+   alert('برای نصب، منوی سه‌نقطه مرورگر Chrome را باز کن و گزینه «افزودن به صفحه اصلی» یا «نصب برنامه» را بزن.');
+   return;
+  }
+  deferredInstallPrompt.prompt();
+  await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt=null;
+  installButton.classList.remove('show');
+ });
+}
+window.addEventListener('appinstalled',()=>{
+ if(installButton) installButton.classList.remove('show');
+});
 if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {})); }
 </script>
 </body>
